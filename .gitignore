@@ -1,0 +1,11 @@
+_pycache__/
+.pytest_cache/
+
+screenshots/
+reports/
+Videos/
+
+.venv/
+venv/
+
+*.pyc
