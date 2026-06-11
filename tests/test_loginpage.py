@@ -31,9 +31,14 @@ def test_admin(page):
         
         expect(admin.adding_user).to_be_visible()  
         admin.search_user(user["username"])
-        admin.verify_user_exists(user["username"])
+        # admin.verify_user_exists(user["username"])
         expect(admin.verify_user_exists(user["username"])).to_be_visible()
-    
+        ScreenshotUtil.capture(page,f"usercreated_{user['username']}")
+        admin.delete_user(user["username"])
+        admin.confirm_delete()
+        admin.search_user(user["username"])
+        expect(admin.get_user_row(user["username"])).to_have_count(0)
+        
     
 
     

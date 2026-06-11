@@ -15,6 +15,8 @@ class AdminPage:
         self.cancel_button= page.get_by_role("button" , name = "Cancel")
         self.user_search = page.locator("input.oxd-input").nth(1)
         self.serach_button=page.get_by_role("button" , name = "Search")
+        self.Confirm_Delete_button= page.get_by_role("button", name = " Yes, Delete")
+        
     
     def navigate_to_admin(self):
        self.admin_menu.click()
@@ -43,8 +45,21 @@ class AdminPage:
         self.user_search.fill(username)
         self.serach_button.click()
 
+    def get_user_row(self,username):
+        return self.page.locator(f"//div[@role='row'][.//*[contains(text(),'{username}')]]")
+
     def verify_user_exists(self, username):
-        return self.page.locator(f"//div[@role='row']//div[text()='{username}']")
+        return self.get_user_row(username)
+    
+    def delete_user(self,username):
+        row=self.get_user_row(username)
+        expect(row).to_be_visible()
+        row.locator("button").first.click()
+
+    def confirm_delete(self):
+        expect(self.Confirm_Delete_button).to_be_visible()
+        self.Confirm_Delete_button.click()    
+    
         
     
         
