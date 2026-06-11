@@ -1,0 +1,16 @@
+2026-06-11 13:56:29,882 - INFO - launching the application
+2026-06-11 13:56:42,031 - INFO - login sucessfull
+2026-06-11 13:56:45,803 - INFO - Navigated to admin page sucessfully
+2026-06-11 13:57:11,887 - INFO - user GkxA12345 created sucessfully
+2026-06-11 13:57:24,380 - INFO - user GkxA12345 deleted sucessfull
+2026-06-11 13:58:24,436 - INFO - launching the application
+2026-06-11 13:58:37,357 - INFO - login sucessfull
+2026-06-11 13:58:40,175 - INFO - Navigated to admin page sucessfully
+2026-06-11 13:59:08,348 - ERROR - failed to create  GkxA12345 :Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for get_by_role("button", name="Add")
+
+2026-06-11 14:00:40,369 - INFO - launching the application
